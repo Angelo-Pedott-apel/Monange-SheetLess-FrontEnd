@@ -1,0 +1,110 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "docker-build-run",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "docker build -t anual-project-2026:latest . ; docker run -it --rm -p 80:80 anual-project-2026:latest"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true
+            },
+            "isBackground": false
+        },
+        {
+            "label": "docker-compose-up",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "docker-compose up --build"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true
+            },
+            "isBackground": true
+        },
+        {
+            "label": "docker-compose-down",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "docker-compose down"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "isBackground": false
+        },
+        {
+            "label": "docker-build-only",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "docker build -t anual-project-2026:latest ."
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "isBackground": false
+        },
+        {
+            "label": "docker-run-only",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-Command",
+                "docker run -it --rm -p 8080:80 anual-project-2026:latest"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "isBackground": false
+        },
+        {
+            "label": "flutter-build-web",
+            "type": "shell",
+            "command": "flutter",
+            "args": [
+                "build",
+                "web",
+                "--release"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "isBackground": false
+        }
+    ]
+}

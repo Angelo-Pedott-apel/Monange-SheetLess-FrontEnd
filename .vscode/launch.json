@@ -1,0 +1,49 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "anual_project_2026",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart"
+        },
+        {
+            "name": "anual_project_2026 (profile mode)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/main.dart",
+            "flutterMode": "profile"
+        },
+        {
+            "name": "anual_project_2026 (release mode)",
+            "request": "launch",
+            "type": "dart",
+            "program": "lib/new_main.dart",
+            "flutterMode": "release"
+        },
+        {
+            "name": "Docker: Build & Run",
+            "type": "node",
+            "request": "attach",
+            "preLaunchTask": "docker-build-run",
+            "skipFiles": ["<node_internals>/**"],
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Docker: Compose Up",
+            "type": "node",
+            "request": "attach",
+            "preLaunchTask": "docker-compose-up",
+            "skipFiles": ["<node_internals>/**"],
+            "internalConsoleOptions": "neverOpen"
+        },
+        {
+            "name": "Flutter: Build Web",
+            "type": "node",
+            "request": "attach",
+            "preLaunchTask": "flutter-build-web",
+            "skipFiles": ["<node_internals>/**"],
+            "internalConsoleOptions": "neverOpen"
+        }
+    ]
+}
