@@ -4,7 +4,7 @@ import 'package:provider/provider.dart';
 import '../../../models/payment_method.dart';
 import '../../../providers/payment_method_details_provider.dart';
 import '../../../widgets/common/payment_pie_breakdown.dart';
-import '../../../widgets/common/transactions_table.dart';
+import '../../../widgets/common/paginated_transactions_table.dart';
 import '../../../widgets/forms/create_transaction_dialog.dart';
 import '../../../core/services/transaction_service.dart';
 
@@ -190,8 +190,9 @@ class _CustomTabState extends State<CustomTab> {
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            TransactionsTable(
+            PaginatedTransactionsTable(
               transactions: provider.customTransactions,
+              itemsPerPage: 20,
               onDelete: (tx) async {
                 await TransactionService.deleteTransaction(
                   tx.id,

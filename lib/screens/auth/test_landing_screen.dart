@@ -244,10 +244,8 @@ class _TestLandingScreenState extends State<TestLandingScreen>
                     gridData: FlGridData(
                       show: true,
                       drawVerticalLine: true,
-                      verticalInterval: 1, // ⬅️ match X-axis (1–12)
+                      verticalInterval: 1,
                       drawHorizontalLine: true,
-                      // optionally set horizontal interval
-                      // horizontalInterval: yourYInterval,
                     ),
 
                     titlesData: FlTitlesData(
@@ -404,7 +402,6 @@ class PaymentMethodsList extends StatelessWidget {
               (methodTotals[tx.paymentMethodId] ?? 0) + tx.amount;
         }
       } catch (e) {
-        // Ignore date parsing errors for this summary
       }
     }
 

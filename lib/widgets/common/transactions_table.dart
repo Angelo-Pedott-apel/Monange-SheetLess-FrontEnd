@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../../models/transaction.dart';
 import '../../core/services/transaction_service.dart';
 
@@ -106,7 +106,6 @@ class _TransactionsTableState extends State<TransactionsTable> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // --- Sorting Buttons (unchanged) ---
             Row(
               children: [
                 TextButton.icon(
@@ -141,7 +140,6 @@ class _TransactionsTableState extends State<TransactionsTable> {
                   width: tableWidth,
                   child: Column(
                     children: [
-                      // ---------- HEADER (looks identical to DataTable) ----------
                       Container(
                         color: Theme.of(context).colorScheme.surfaceContainerHighest,
                         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -157,7 +155,6 @@ class _TransactionsTableState extends State<TransactionsTable> {
                         ),
                       ),
 
-                      // ---------- LAZY LOADED ROWS ----------
                       ListView.builder(
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
@@ -244,7 +241,6 @@ class _TransactionsTableState extends State<TransactionsTable> {
     );
   }
 
-  // ---------- Helpers for layout, matching DataTable proportions ----------
 
   Widget _headerCell(String text, {int flex = 1}) {
     return Expanded(

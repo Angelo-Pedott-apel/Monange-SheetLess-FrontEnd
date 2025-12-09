@@ -7,7 +7,7 @@ import '../../providers/payment_methods_provider.dart';
 import '../../providers/group_provider.dart';
 
 import '../../widgets/common/screen_scaffold.dart';
-import '../../widgets/common/transactions_table.dart';
+import '../../widgets/common/paginated_transactions_table.dart';
 import '../../widgets/forms/create_transaction_dialog.dart';
 import '../../core/services/transaction_service.dart';
 import '../../core/mixins/provider_init_mixin.dart';
@@ -121,8 +121,9 @@ class _TransactionsScreenState extends State<TransactionsScreen>
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               sliver: SliverToBoxAdapter(
-                child: TransactionsTable(
+                child: PaginatedTransactionsTable(
                   transactions: txProvider.transactions,
+                  itemsPerPage: 25,
                   onDelete: (tx) async {
                     await TransactionService.deleteTransaction(
                       tx.id,
