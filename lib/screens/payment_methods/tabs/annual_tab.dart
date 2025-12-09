@@ -96,8 +96,39 @@ class _AnnualTabState extends State<AnnualTab> {
             child: Center(child: CircularProgressIndicator()),
           )
         else if (provider.annualTransactions.isEmpty)
-          const SliverFillRemaining(
-            child: Center(child: Text('No transactions for this year')),
+          SliverFillRemaining(
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('No transactions for this year'),
+                  const SizedBox(height: 16),
+                  ElevatedButton.icon(
+                    onPressed: () async {
+                      await showDialog(
+                        context: context,
+                        builder: (_) => CreateTransactionDialog(
+                          paymentMethod: widget.paymentMethod,
+                          onCreated: (_) {
+                            _loadTransactions();
+                            // Reload principal tab data to keep it in sync
+                            Provider.of<PaymentMethodDetailsProvider>(
+                              context,
+                              listen: false,
+                            ).loadAllTransactionsForPaymentMethod(
+                              widget.groupId,
+                              widget.paymentMethod.id,
+                            );
+                          },
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.add),
+                    label: const Text('Create Transaction'),
+                  ),
+                ],
+              ),
+            ),
           )
         else ...[
           SliverPadding(
@@ -122,7 +153,17 @@ class _AnnualTabState extends State<AnnualTab> {
                         context: context,
                         builder: (_) => CreateTransactionDialog(
                           paymentMethod: widget.paymentMethod,
-                          onCreated: (_) => _loadTransactions(),
+                          onCreated: (_) {
+                            _loadTransactions();
+                            // Reload principal tab data to keep it in sync
+                            Provider.of<PaymentMethodDetailsProvider>(
+                              context,
+                              listen: false,
+                            ).loadAllTransactionsForPaymentMethod(
+                              widget.groupId,
+                              widget.paymentMethod.id,
+                            );
+                          },
                         ),
                       );
                     },
@@ -149,9 +190,17 @@ class _AnnualTabState extends State<AnnualTab> {
                 transactions: provider.annualTransactions,
                 itemsPerPage: 20,
                 onDelete: (tx) async {
-                  await TransactionService.deleteTransaction(
-                    tx.id,
-                  ).then((_) => _loadTransactions());
+                  await TransactionService.deleteTransaction(tx.id);
+                  if (!mounted) return;
+                  _loadTransactions();
+                  // Reload principal tab data to keep it in sync
+                  Provider.of<PaymentMethodDetailsProvider>(
+                    context,
+                    listen: false,
+                  ).loadAllTransactionsForPaymentMethod(
+                    widget.groupId,
+                    widget.paymentMethod.id,
+                  );
                 },
                 onEdit: (tx) async {
                   await showDialog(
@@ -159,7 +208,17 @@ class _AnnualTabState extends State<AnnualTab> {
                     builder: (_) => CreateTransactionDialog(
                       paymentMethod: widget.paymentMethod,
                       transaction: tx,
-                      onCreated: (_) => _loadTransactions(),
+                      onCreated: (_) {
+                        _loadTransactions();
+                        // Reload principal tab data to keep it in sync
+                        Provider.of<PaymentMethodDetailsProvider>(
+                          context,
+                          listen: false,
+                        ).loadAllTransactionsForPaymentMethod(
+                          widget.groupId,
+                          widget.paymentMethod.id,
+                        );
+                      },
                     ),
                   );
                 },

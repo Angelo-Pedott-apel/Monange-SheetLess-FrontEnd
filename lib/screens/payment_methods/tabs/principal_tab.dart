@@ -25,7 +25,37 @@ class PrincipalTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<PaymentMethodDetailsProvider>();
     if (provider.isLoading) return const Center(child: CircularProgressIndicator());
-    if (provider.allTransactions.isEmpty) return const Center(child: Text('No transactions for this payment method'));
+    
+    if (provider.allTransactions.isEmpty) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text('No transactions for this payment method'),
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              onPressed: () {
+                final groupProv = Provider.of<GroupProvider>(context, listen: false);
+                showDialog(
+                  context: context,
+                  builder: (_) => CreateTransactionDialog(
+                    paymentMethod: paymentMethod,
+                    onCreated: (_) {
+                      if (groupProv.selectedGroup != null) {
+                        Provider.of<PaymentMethodDetailsProvider>(context, listen: false)
+                            .loadAllTransactionsForPaymentMethod(groupProv.selectedGroup!.id, paymentMethod.id);
+                      }
+                    },
+                  ),
+                );
+              },
+              icon: const Icon(Icons.add),
+              label: const Text('Create Transaction'),
+            ),
+          ],
+        ),
+      );
+    }
 
     final breakdown = _calculateBreakdown(provider.allTransactions);
     final total = breakdown.values.fold<double>(0, (s, v) => s + v);

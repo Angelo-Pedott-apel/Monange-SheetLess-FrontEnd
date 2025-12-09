@@ -113,7 +113,38 @@ class _MonthlyTabState extends State<MonthlyTab> {
           if (provider.isLoading)
             const Center(child: CircularProgressIndicator())
           else if (provider.monthlyTransactions.isEmpty)
-            const Center(child: Text('No transactions for this month'))
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('No transactions for this month'),
+                  const SizedBox(height: 16),
+                  ElevatedButton.icon(
+                    onPressed: () async {
+                      await showDialog(
+                        context: context,
+                        builder: (_) => CreateTransactionDialog(
+                          paymentMethod: widget.paymentMethod,
+                          onCreated: (_) {
+                            _loadTransactions();
+                            // Reload principal tab data to keep it in sync
+                            Provider.of<PaymentMethodDetailsProvider>(
+                              context,
+                              listen: false,
+                            ).loadAllTransactionsForPaymentMethod(
+                              widget.groupId,
+                              widget.paymentMethod.id,
+                            );
+                          },
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.add),
+                    label: const Text('Create Transaction'),
+                  ),
+                ],
+              ),
+            )
           else ...[
             Builder(
               builder: (context) {
@@ -132,6 +163,14 @@ class _MonthlyTabState extends State<MonthlyTab> {
                         paymentMethod: widget.paymentMethod,
                         onCreated: (_) {
                           _loadTransactions();
+                          // Reload principal tab data to keep it in sync
+                          Provider.of<PaymentMethodDetailsProvider>(
+                            context,
+                            listen: false,
+                          ).loadAllTransactionsForPaymentMethod(
+                            widget.groupId,
+                            widget.paymentMethod.id,
+                          );
                         },
                       ),
                     );
@@ -149,9 +188,17 @@ class _MonthlyTabState extends State<MonthlyTab> {
               transactions: provider.monthlyTransactions,
               itemsPerPage: 20,
               onDelete: (tx) async {
-                await TransactionService.deleteTransaction(
-                  tx.id,
-                ).then((_) => _loadTransactions());
+                await TransactionService.deleteTransaction(tx.id);
+                if (!mounted) return;
+                _loadTransactions();
+                // Reload principal tab data to keep it in sync
+                Provider.of<PaymentMethodDetailsProvider>(
+                  context,
+                  listen: false,
+                ).loadAllTransactionsForPaymentMethod(
+                  widget.groupId,
+                  widget.paymentMethod.id,
+                );
               },
               onEdit: (tx) async {
                 await showDialog(
@@ -161,6 +208,14 @@ class _MonthlyTabState extends State<MonthlyTab> {
                     transaction: tx, // Pass the transaction for editing
                     onCreated: (_) {
                       _loadTransactions();
+                      // Reload principal tab data to keep it in sync
+                      Provider.of<PaymentMethodDetailsProvider>(
+                        context,
+                        listen: false,
+                      ).loadAllTransactionsForPaymentMethod(
+                        widget.groupId,
+                        widget.paymentMethod.id,
+                      );
                     },
                   ),
                 );

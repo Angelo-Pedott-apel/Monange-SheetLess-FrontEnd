@@ -158,7 +158,38 @@ class _CustomTabState extends State<CustomTab> {
           else if (provider.isLoading)
             const Center(child: CircularProgressIndicator())
           else if (provider.customTransactions.isEmpty)
-            const Center(child: Text('No transactions for this date range'))
+            Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text('No transactions for this date range'),
+                  const SizedBox(height: 16),
+                  ElevatedButton.icon(
+                    onPressed: () async {
+                      await showDialog(
+                        context: context,
+                        builder: (_) => CreateTransactionDialog(
+                          paymentMethod: widget.paymentMethod,
+                          onCreated: (_) {
+                            _loadCustom();
+                            // Reload principal tab data to keep it in sync
+                            Provider.of<PaymentMethodDetailsProvider>(
+                              context,
+                              listen: false,
+                            ).loadAllTransactionsForPaymentMethod(
+                              widget.groupId,
+                              widget.paymentMethod.id,
+                            );
+                          },
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.add),
+                    label: const Text('Create Transaction'),
+                  ),
+                ],
+              ),
+            )
           else ...[
             Builder(
               builder: (context) {
@@ -177,6 +208,14 @@ class _CustomTabState extends State<CustomTab> {
                         paymentMethod: widget.paymentMethod,
                         onCreated: (_) {
                           _loadCustom();
+                          // Reload principal tab data to keep it in sync
+                          Provider.of<PaymentMethodDetailsProvider>(
+                            context,
+                            listen: false,
+                          ).loadAllTransactionsForPaymentMethod(
+                            widget.groupId,
+                            widget.paymentMethod.id,
+                          );
                         },
                       ),
                     );
@@ -194,9 +233,17 @@ class _CustomTabState extends State<CustomTab> {
               transactions: provider.customTransactions,
               itemsPerPage: 20,
               onDelete: (tx) async {
-                await TransactionService.deleteTransaction(
-                  tx.id,
-                ).then((_) => _loadCustom());
+                await TransactionService.deleteTransaction(tx.id);
+                if (!mounted) return;
+                _loadCustom();
+                // Reload principal tab data to keep it in sync
+                Provider.of<PaymentMethodDetailsProvider>(
+                  context,
+                  listen: false,
+                ).loadAllTransactionsForPaymentMethod(
+                  widget.groupId,
+                  widget.paymentMethod.id,
+                );
               },
               onEdit: (tx) async {
                 await showDialog(
@@ -206,6 +253,14 @@ class _CustomTabState extends State<CustomTab> {
                     transaction: tx, // Pass the transaction for editing
                     onCreated: (_) {
                       _loadCustom();
+                      // Reload principal tab data to keep it in sync
+                      Provider.of<PaymentMethodDetailsProvider>(
+                        context,
+                        listen: false,
+                      ).loadAllTransactionsForPaymentMethod(
+                        widget.groupId,
+                        widget.paymentMethod.id,
+                      );
                     },
                   ),
                 );
